@@ -4,6 +4,10 @@
 			<window name="windowMicroSplatLayer"/>
 		</window_group>
 
+		<window_group name="msplatTextureCfg" actionSet="false" controller="XUiC_MicroSplatTextureCfg, MicroSplatHelper">
+			<window name="windowMicroSplatTexture"/>
+		</window_group>
+
 		<window_group name="msplatShaderCfg" actionSet="false" controller="XUiC_MicroSplatShaderCfg, MicroSplatHelper">
 			<window name="windowMicroSplatShader"/>
 		</window_group>

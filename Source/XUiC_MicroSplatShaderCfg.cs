@@ -17,7 +17,10 @@ public class XUiC_MicroSplatShaderCfg : XUiControllerOcb
 
     private XUiC_ComboBoxFloat uiDistanceResampleAlbedoStrength;
     private XUiC_ComboBoxFloat uiDistanceResampleNormalStrength;
-    private XUiC_ComboBoxFloat uiDistanceResampleMaterialStrength;
+    private XUiC_ComboBoxFloat uiDistanceResampleSmoothness;
+    private XUiC_ComboBoxFloat uiDistanceResampleOcclusion;
+    private XUiC_ComboBoxFloat uiDistanceResampleEmission;
+    private XUiC_ComboBoxFloat uiDistanceResampleMetallic;
 
     private XUiC_ComboBoxFloat uiNoiseNormal1ParamScale;
     private XUiC_ComboBoxFloat uiNoiseNormal1ParamStrength;
@@ -45,6 +48,13 @@ public class XUiC_MicroSplatShaderCfg : XUiControllerOcb
     private XUiC_ComboBoxFloat uiTriplanarUvOffsetX;
     private XUiC_ComboBoxFloat uiTriplanarUvOffsetY;
 
+    private XUiC_ComboBoxFloat uiTessParamDisplacement;
+    private XUiC_ComboBoxFloat uiTessParamShaping;
+    private XUiC_ComboBoxFloat uiTessParamUpBias;
+
+    private XUiC_ComboBoxFloat uiStochasticContrast;
+    private XUiC_ComboBoxFloat uiStochasticScale;
+
     // ####################################################################
     // ####################################################################
 
@@ -58,7 +68,11 @@ public class XUiC_MicroSplatShaderCfg : XUiControllerOcb
         GetComboBoxFloat(ref uiWorldHeightRangeMax, "uiWorldHeightRangeMax");
         GetComboBoxFloat(ref uiDistanceResampleAlbedoStrength, "uiDistanceResampleAlbedoStrength");
         GetComboBoxFloat(ref uiDistanceResampleNormalStrength, "uiDistanceResampleNormalStrength");
-        GetComboBoxFloat(ref uiDistanceResampleMaterialStrength, "uiDistanceResampleMaterialStrength");
+        // GetComboBoxFloat(ref uiDistanceResampleMaterialStrength, "uiDistanceResampleMaterialStrength");
+        GetComboBoxFloat(ref uiDistanceResampleSmoothness, "uiDistanceResampleSmoothness");
+        GetComboBoxFloat(ref uiDistanceResampleOcclusion, "uiDistanceResampleOcclusion");
+        GetComboBoxFloat(ref uiDistanceResampleEmission, "uiDistanceResampleEmission");
+        GetComboBoxFloat(ref uiDistanceResampleMetallic, "uiDistanceResampleMetallic");
         GetComboBoxFloat(ref uiNoiseNormal1ParamScale, "uiNoiseNormal1ParamScale");
         GetComboBoxFloat(ref uiNoiseNormal1ParamStrength, "uiNoiseNormal1ParamStrength");
         GetComboBoxFloat(ref uiNoiseNormal2ParamScale, "uiNoiseNormal2ParamScale");
@@ -80,6 +94,11 @@ public class XUiC_MicroSplatShaderCfg : XUiControllerOcb
         GetComboBoxFloat(ref uiTriplanarUVScaleY, "uiTriplanarUVScaleY");
         GetComboBoxFloat(ref uiTriplanarUvOffsetX, "uiTriplanarUvOffsetX");
         GetComboBoxFloat(ref uiTriplanarUvOffsetY, "uiTriplanarUvOffsetY");
+        GetComboBoxFloat(ref uiTessParamDisplacement, "uiTessParamDisplacement");
+        GetComboBoxFloat(ref uiTessParamShaping, "uiTessParamShaping");
+        GetComboBoxFloat(ref uiTessParamUpBias, "uiTessParamUpBias");
+        GetComboBoxFloat(ref uiStochasticContrast, "uiStochasticContrast");
+        GetComboBoxFloat(ref uiStochasticScale, "uiStochasticScale");
     }
 
     // ####################################################################
@@ -117,9 +136,6 @@ public class XUiC_MicroSplatShaderCfg : XUiControllerOcb
         SetMatFloat(mat,
             "_DistanceResampleNormalStrength",
             uiDistanceResampleNormalStrength);
-        SetMatFloat(mat,
-            "_DistanceResampleMaterialStrength",
-            uiDistanceResampleMaterialStrength);
         SetMatVector2(mat,
             "_NormalNoiseScaleStrength",
             uiNoiseNormal1ParamScale,
@@ -137,6 +153,12 @@ public class XUiC_MicroSplatShaderCfg : XUiControllerOcb
             uiResampleDistanceUvScale,
             uiResampleDistanceBegin,
             uiResampleDistanceEnd);
+        SetMatVector4(mat,
+            "_DistanceResampleMaterialStrength",
+            uiDistanceResampleSmoothness,
+            uiDistanceResampleOcclusion,
+            uiDistanceResampleEmission,
+            uiDistanceResampleMetallic);
         SetMatVector3(mat,
             "_DetailNoiseScaleStrengthFade",
             uiDetailNoiseScale,
@@ -161,12 +183,25 @@ public class XUiC_MicroSplatShaderCfg : XUiControllerOcb
         SetMatFloat(mat,
             "_TriplanarContrast",
             uiTriplanarContrast);
-    }
+        SetMatVector4(mat,
+            "_TessParams2",
+            uiTessParamDisplacement,
+            uiTessParamShaping,
+            uiTessParamUpBias,
+            uiTessParamUpBias);
+        SetMatFloat(mat,
+            "_Contrast",
+            uiStochasticContrast);
+        SetMatFloat(mat,
+            "_Scale",
+            uiStochasticScale);
 
-    // ####################################################################
-    // ####################################################################
+}
 
-    private void LoadShaderConfig(Material mat)
+// ####################################################################
+// ####################################################################
+
+private void LoadShaderConfig(Material mat)
     {
         GetMatFloat(mat,
             "_ProcBiomeCurveWeight",
@@ -185,9 +220,6 @@ public class XUiC_MicroSplatShaderCfg : XUiControllerOcb
         GetMatFloat(mat,
             "_DistanceResampleNormalStrength",
             uiDistanceResampleNormalStrength);
-        GetMatFloat(mat,
-            "_DistanceResampleMaterialStrength",
-            uiDistanceResampleMaterialStrength);
         GetMatVector2(mat,
             "_NormalNoiseScaleStrength",
             uiNoiseNormal1ParamScale,
@@ -205,6 +237,12 @@ public class XUiC_MicroSplatShaderCfg : XUiControllerOcb
             uiResampleDistanceUvScale,
             uiResampleDistanceBegin,
             uiResampleDistanceEnd);
+        GetMatVector4(mat,
+            "_DistanceResampleMaterialStrength",
+            uiDistanceResampleSmoothness,
+            uiDistanceResampleOcclusion,
+            uiDistanceResampleEmission,
+            uiDistanceResampleMetallic);
         GetMatVector3(mat,
             "_DetailNoiseScaleStrengthFade",
             uiDetailNoiseScale,
@@ -229,6 +267,18 @@ public class XUiC_MicroSplatShaderCfg : XUiControllerOcb
         GetMatFloat(mat,
             "_TriplanarContrast",
             uiTriplanarContrast);
+        GetMatVector4(mat,
+            "_TessParams2",
+            uiTessParamDisplacement,
+            uiTessParamShaping,
+            uiTessParamUpBias,
+            uiTessParamUpBias);
+        GetMatFloat(mat,
+            "_Contrast",
+            uiStochasticContrast);
+        GetMatFloat(mat,
+            "_Scale",
+            uiStochasticScale);
     }
 
     // ####################################################################

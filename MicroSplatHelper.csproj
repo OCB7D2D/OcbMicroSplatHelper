@@ -39,6 +39,9 @@
     </PostBuildEvent>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="NGUI">
+      <HintPath>$(PATH_7D2D_MANAGED)\NGUI.dll</HintPath>
+    </Reference>
     <Reference Include="mscorlib">
       <HintPath>$(PATH_7D2D_MANAGED)\mscorlib.dll</HintPath>
     </Reference>
@@ -98,12 +101,11 @@
     <Content Include="README.md" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Source\HarmonyFieldProxy.cs" />
-    <Compile Include="Source\HarmonyPropertyProxy.cs" />
     <Compile Include="Source\MicroSplatDumpCfg.cs" />
     <Compile Include="Source\MicroSplatHelper.cs" />
     <Compile Include="Source\MicroSplatHelperCmd.cs" />
     <Compile Include="Source\XUiControllerOcb.cs" />
+    <Compile Include="Source\XUiC_MicroSplatTextureCfg.cs" />
     <Compile Include="Source\XUiC_MicroSplatShaderCfg.cs" />
     <Compile Include="Source\XUiC_MicroSplatLayerCfg.cs" />
     <Compile Include="Source\XUiC_MicroSplatLayer.cs" />

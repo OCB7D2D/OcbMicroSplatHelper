@@ -68,24 +68,11 @@ public class XUiC_MicroSplatLayer : XUiControllerOcb
     // ####################################################################
     // ####################################################################
 
-    static readonly HarmonyFieldProxy<MicroSplatPropData> VoxelMeshTerrainPropData =
-        new HarmonyFieldProxy<MicroSplatPropData>(typeof(VoxelMeshTerrain), "msPropData");
-    static readonly HarmonyFieldProxy<MicroSplatProceduralTextureConfig> VoxelMeshTerrainProcData =
-        new HarmonyFieldProxy<MicroSplatProceduralTextureConfig>(typeof(VoxelMeshTerrain), "msProcData");
-
-    static readonly HarmonyFieldProxy<Texture2D> VoxelMeshTerrainProcCurveTex =
-        new HarmonyFieldProxy<Texture2D>(typeof(VoxelMeshTerrain), "msProcCurveTex");
-    static readonly HarmonyFieldProxy<Texture2D> VoxelMeshTerrainProcParamTex =
-        new HarmonyFieldProxy<Texture2D>(typeof(VoxelMeshTerrain), "msProcParamTex");
-
-    // ####################################################################
-    // ####################################################################
-
     public void LoadBiomeConfig(int idx)
     {
         uiIndex.Value = BiomeProcIndex = idx;
-        var data = VoxelMeshTerrainProcData.Get(null);
-        var props = VoxelMeshTerrainPropData.Get(null);
+        var data = VoxelMeshTerrain.msProcData;
+        var props = VoxelMeshTerrain.msPropData;
         if (data == null) return;
         var layer = data.layers[idx];
         uiWeight.Value = layer.weight;
@@ -103,6 +90,7 @@ public class XUiC_MicroSplatLayer : XUiControllerOcb
         (uiUvScaleX.Value, uiUvScaleY.Value) = (UnScale(uvScale.x), UnScale(uvScale.y));
         uiMetallic.Value = GetPropFloat(props, layer.textureIndex, PerTexFloat.Metallic);
         uiSmoothness.Value = GetPropFloat(props, layer.textureIndex, PerTexFloat.Smoothness);
+        UpdateUI();
     }
 
     private void LoadKeyFrames(bool active, AnimationCurve frames,
@@ -196,8 +184,8 @@ public class XUiC_MicroSplatLayer : XUiControllerOcb
 
     protected override void OnCfgUpdate(string name)
     {
-        var data = VoxelMeshTerrainProcData.Get(null);
-        var props = VoxelMeshTerrainPropData.Get(null);
+        var data = VoxelMeshTerrain.msProcData;
+        var props = VoxelMeshTerrain.msPropData;
         var layer = data.layers[BiomeProcIndex];
         layer.weight = (float)uiWeight.Value;
         layer.textureIndex = (int)uiTexIdx.Value;
@@ -253,8 +241,12 @@ public class XUiC_MicroSplatLayer : XUiControllerOcb
         curve = new AnimationCurve();
         int enabled = ConfigToEnabled(cfg);
         for (var i = 0; i < enabled; i++)
-            curve.AddKey((float)times[i].Value,
-                (float)values[i].Value);
+        {
+            curve.AddKey(new Keyframe(
+                (float)times[i].Value,
+                (float)values[i].Value,
+                0f, 0f));
+        }
     }
 
     // ####################################################################

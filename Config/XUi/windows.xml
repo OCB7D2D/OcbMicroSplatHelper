@@ -5,7 +5,7 @@
 				<sprite depth="1" name="background" color="[darkGrey]" type="sliced" pos="-340,10" width="710" height="148"/>
 
 				<label text="Biome Curve Weight:" width="320" height="30" pos="-320,0"/>
-				<combobox name="uiProcBiomeCurveWeight" type="ComboBoxFloat" width="180" height="30" pos="80,0" value_increment="0.001" value_min="0" value_max="1" value_wrap="false" format_string="0.000"/>
+				<combobox name="uiProcBiomeCurveWeight" type="ComboBoxFloat" width="180" height="30" pos="80,0" value_increment="0.001" value_min="0" value_max="0.5" value_wrap="false" format_string="0.000"/>
 
 				<label text="Triplanar Contrast:" width="320" height="30" pos="-320,-34"/>
 				<!-- Usefull range seems to be from 1 to 8 according to shader settings -->
@@ -42,13 +42,21 @@
 			</rect>
 
 			<rect pos="-640,230">
-				<sprite depth="1" name="background" color="[darkGrey]" type="sliced" pos="-340,10" width="710" height="216"/>
+				<sprite depth="1" name="background" color="[darkGrey]" type="sliced" pos="-340,10" width="710" height="330"/>
 
-				<label text="Distant Resample Albedo:" width="320" height="30" pos="-320,-0"/>
-				<combobox name="uiDistanceResampleAlbedoStrength" type="ComboBoxFloat" width="180" height="30" pos="80,-0" value_increment="0.001" value_min="0" value_max="2" value_wrap="false" format_string="0.000"/>
+				<label text="Dist Noise (scale/strength):" width="320" height="30" pos="-320,-0"/>
+				<combobox name="uiDistanceNoiseScale" type="ComboBoxFloat" width="180" height="30" pos="0,-0" value_increment="0.01" value_min="-4" value_max="8" value_wrap="false" format_string="0.00"/>
+				<combobox name="uiDistanceNoiseStrength" type="ComboBoxFloat" width="180" height="30" pos="180,-0" value_increment="0.001" value_min="0" value_max="3" value_wrap="false" format_string="0.000"/>
 
-				<label text="Distant Resample Normal:" width="320" height="30" pos="-320,-34"/>
-				<combobox name="uiDistanceResampleNormalStrength" type="ComboBoxFloat" width="180" height="30" pos="80,-34" value_increment="0.001" value_min="0" value_max="2" value_wrap="false" format_string="0.000"/>
+				<label text="Dist Noise (fade start/end):" width="320" height="30" pos="-320,-34"/>
+				<combobox name="uiDistanceNoiseFadeStart" type="ComboBoxFloat" width="180" height="30" pos="0,-34" value_increment="0.1" value_min="0" value_max="500" value_wrap="false" format_string="0.0"/>
+				<combobox name="uiDistanceNoiseFadeEnd" type="ComboBoxFloat" width="180" height="30" pos="180,-34" value_increment="0.1" value_min="0" value_max="500" value_wrap="false" format_string="0.0"/>
+
+				<label text="Distant Resample Albedo:" width="320" height="30" pos="-320,-136"/>
+				<combobox name="uiDistanceResampleAlbedoStrength" type="ComboBoxFloat" width="180" height="30" pos="80,-136" value_increment="0.001" value_min="0" value_max="2" value_wrap="false" format_string="0.000"/>
+
+				<label text="Distant Resample Normal:" width="320" height="30" pos="-320,-170"/>
+				<combobox name="uiDistanceResampleNormalStrength" type="ComboBoxFloat" width="180" height="30" pos="80,-170" value_increment="0.001" value_min="0" value_max="2" value_wrap="false" format_string="0.000"/>
 
 				<label text="Distant Resample Material:" width="320" height="30" pos="-320,-68"/>
 				<combobox name="uiDistanceResampleMaterialStrength" type="ComboBoxFloat" width="180" height="30" pos="80,-68" value_increment="0.001" value_min="0" value_max="2" value_wrap="false" format_string="0.000"/>
@@ -58,15 +66,19 @@
 				<combobox name="uiResampleDistanceBegin" type="ComboBoxFloat" width="120" height="30" pos="120,-102" value_increment="0.1" value_min="0" value_max="500" value_wrap="false" format_string="0.0"/>
 				<combobox name="uiResampleDistanceEnd" type="ComboBoxFloat" width="120" height="30" pos="240,-102" value_increment="0.1" value_min="0" value_max="500" value_wrap="false" format_string="0.0"/>
 
-				<label text="Distance Noise (scale/strength):" width="320" height="30" pos="-320,-136"/>
-				<combobox name="uiDistanceNoiseScale" type="ComboBoxFloat" width="180" height="30" pos="0,-136" value_increment="0.01" value_min="-4" value_max="8" value_wrap="false" format_string="0.00"/>
-				<combobox name="uiDistanceNoiseStrength" type="ComboBoxFloat" width="180" height="30" pos="180,-136" value_increment="0.001" value_min="0" value_max="3" value_wrap="false" format_string="0.000"/>
+				<label text="Dist Mat Fade (emission/metallic):" width="320" height="30" pos="-320,-204"/>
+				<combobox name="uiDistanceResampleSmoothness" type="ComboBoxFloat" width="180" height="30" pos="0,-204" value_increment="0.1" value_min="0" value_max="1" value_wrap="false" format_string="0.0"/>
+				<combobox name="uiDistanceResampleOcclusion" type="ComboBoxFloat" width="180" height="30" pos="180,-204" value_increment="0.1" value_min="0" value_max="1" value_wrap="false" format_string="0.0"/>
+				<combobox name="uiDistanceResampleEmission" type="ComboBoxFloat" width="180" height="30" pos="0,-238" value_increment="0.1" value_min="0" value_max="1" value_wrap="false" format_string="0.0"/>
+				<combobox name="uiDistanceResampleMetallic" type="ComboBoxFloat" width="180" height="30" pos="180,-238" value_increment="0.1" value_min="0" value_max="1" value_wrap="false" format_string="0.0"/>
 
-				<label text="Distance Noise (fade start/end):" width="320" height="30" pos="-320,-170"/>
-				<combobox name="uiDistanceNoiseFadeStart" type="ComboBoxFloat" width="180" height="30" pos="0,-170" value_increment="0.1" value_min="0" value_max="500" value_wrap="false" format_string="0.0"/>
-				<combobox name="uiDistanceNoiseFadeEnd" type="ComboBoxFloat" width="180" height="30" pos="180,-170" value_increment="0.1" value_min="0" value_max="500" value_wrap="false" format_string="0.0"/>
+				<label text="Tess Disp/Shape/Up:" width="320" height="30" pos="-320,-272"/>
+				<combobox name="uiTessParamDisplacement" type="ComboBoxFloat" width="120" height="30" pos="0,-272" value_increment="0.001" value_min="-1" value_max="4" value_wrap="false" format_string="0.000"/>
+				<combobox name="uiTessParamShaping" type="ComboBoxFloat" width="120" height="30" pos="120,-272" value_increment="0.001" value_min="0" value_max="2" value_wrap="false" format_string="0.000"/>
+				<combobox name="uiTessParamUpBias" type="ComboBoxFloat" width="120" height="30" pos="240,-272" value_increment="0.001" value_min="-0.5" value_max="0.5" value_wrap="false" format_string="0.000"/>
 			</rect>
-			<rect pos="-640,10">
+
+			<rect pos="-640,-150">
 				<sprite depth="1" name="background" color="[darkGrey]" type="sliced" pos="-340,10" width="710" height="80"/>
 
 				<label text="UV Scale:" width="320" height="30" pos="-320,-0"/>
@@ -77,11 +89,80 @@
 				<combobox name="uiTriplanarUvOffsetX" type="ComboBoxFloat" width="180" height="30" pos="0,-34" value_increment="0.001" value_min="0" value_max="1" value_wrap="false" format_string="0.000"/>
 				<combobox name="uiTriplanarUvOffsetY" type="ComboBoxFloat" width="180" height="30" pos="180,-34" value_increment="0.001" value_min="0" value_max="1" value_wrap="false" format_string="0.000"/>
 			</rect>
+
+			<rect pos="-640,-350">
+				<sprite depth="1" name="background" color="[darkGrey]" type="sliced" pos="-340,10" width="710" height="80"/>
+
+				<label text="Stochastic Contrast:" width="320" height="30" pos="-320,-0"/>
+				<combobox name="uiStochasticContrast" type="ComboBoxFloat" width="180" height="30" pos="0,-0" value_increment="0.01" value_min="0.01" value_max="0.999" value_wrap="false" format_string="0.000"/>
+
+				<label text="Stochastic Scale:" width="320" height="30" pos="-320,-34"/>
+				<combobox name="uiStochasticScale" type="ComboBoxFloat" width="180" height="30" pos="0,-34" value_increment="0.01" value_min="0.25" value_max="2" value_wrap="false" format_string="0.000"/>
+			</rect>
+		</window>
+
+		<window name="windowMicroSplatTexture" width="780" height="805" anchor="LeftCenter" visible="true" normal_color="[iconColor]" cursor_area="true">
+			<rect pos="4,330">
+				<combobox name="cbxTexture" width="200" type="ComboBoxEnum`1[[MicroSplatHelper+Texture,MicroSplatHelper]]" pos="0,0"/>
+			</rect>
+
+			<rect pos="4,230">
+				<sprite depth="1" name="background" color="[darkGrey]" type="sliced" pos="-340,10" width="760" height="248"/>
+
+				<label text="Blend Weight:" width="320" height="30" pos="4,0"/>
+				<combobox name="uiTextureBlendWeight" type="ComboBoxFloat" width="180" height="30" pos="220,0" value_increment="0.01" value_min="0" value_max="4" value_wrap="false" format_string="0.00"/>
+
+				<label text="Curve Weight:" width="320" height="30" pos="4,-34"/>
+				<combobox name="uiTextureCurveWeight" type="ComboBoxFloat" width="180" height="30" pos="220,-34" value_increment="0.01" value_min="0" value_max="0.5" value_wrap="false" format_string="0.00"/>
+
+				<label text="UV Scale:" width="320" height="30" pos="4,-68"/>
+				<combobox name="uiTextureSplatUvScaleX" type="ComboBoxFloat" width="110" height="30" pos="220,-68" value_increment="0.1" value_min="0" value_max="16" value_wrap="false" format_string="0.0"/>
+				<combobox name="uiTextureSplatUvScaleY" type="ComboBoxFloat" width="110" height="30" pos="330,-68" value_increment="0.1" value_min="0" value_max="16" value_wrap="false" format_string="0.0"/>
+
+				<!-- 
+			<label text="TopSoil Voxel:" width="320" height="30" pos="4,-68"/>
+			<combobox name="uiTextureTopSoilVoxelUndamaged" type="ComboBoxFloat" width="70" height="30" pos="220,-68" value_increment="0.001" value_min="0" value_max="1" value_wrap="false" format_string="0.00"/>
+			<combobox name="uiTextureTopSoilVoxelDamaged" type="ComboBoxFloat" width="70" height="30" pos="290,-68" value_increment="0.001" value_min="0" value_max="1" value_wrap="false" format_string="0.00"/>
+
+			<label text="TopSoil Biome:" width="320" height="30" pos="4,-102"/>
+			<combobox name="uiTextureTopSoilBiomeUndamaged" type="ComboBoxFloat" width="70" height="30" pos="220,-102" value_increment="0.01" value_min="0" value_max="1" value_wrap="false" format_string="0.00"/>
+			<combobox name="uiTextureTopSoilBiomeDamaged" type="ComboBoxFloat" width="70" height="30" pos="290,-102" value_increment="0.01" value_min="0" value_max="1" value_wrap="false" format_string="0.00"/>
+			-->
+
+				<label text="Tess Offset:" width="320" height="30" pos="4,-136"/>
+				<combobox name="uiTextureTessDisplacementOffset" type="ComboBoxFloat" width="180" height="30" pos="220,-136" value_increment="0.001" value_min="-1" value_max="1" value_wrap="false" format_string="0.000"/>
+
+				<label text="Tess Strength:" width="320" height="30" pos="4,-170"/>
+				<combobox
+					name="uiTextureTessDisplacementStrength"
+					type="ComboBoxFloat"
+					width="180"
+					height="30"
+					pos="220,-170"
+					value_increment="0.001"
+					value_min="0"
+					value_max="1"
+					value_wrap="false"
+					format_string="0.000"
+				/>
+
+				<label text="Tess Up Bias:" width="320" height="30" pos="4,-204"/>
+				<combobox name="uiTextureTessDisplacementUpBias" type="ComboBoxFloat" width="180" height="30" pos="220,-204" value_increment="0.001" value_min="-1" value_max="1" value_wrap="false" format_string="0.000"/>
+
+				<texture name="usTextureDiffuse" Xmaterial="Unlit/Transparent Colored Emissive TextureArray" globalopacity="true" size="240,240" pos="22,-240"/>
+
+				<!--
+			<combobox name="uiTexture" type="ComboBoxFloat" width="180" height="30" pos="80,0" value_increment="0.001" value_min="0" value_max="1" value_wrap="false" format_string="0.000"/>
+			<combobox name="uiTexture" type="ComboBoxFloat" width="180" height="30" pos="80,0" value_increment="0.001" value_min="0" value_max="1" value_wrap="false" format_string="0.000"/>
+			<combobox name="uiTexture" type="ComboBoxFloat" width="180" height="30" pos="80,0" value_increment="0.001" value_min="0" value_max="1" value_wrap="false" format_string="0.000"/>
+			-->
+			</rect>
 		</window>
 
 		<window name="windowMicroSplatLayer" width="629" height="805" anchor="LeftCenter" visible="true" normal_color="[iconColor]" cursor_area="true">
 			<rect pos="4,330">
-				<combobox name="cbxBiome" width="200" type="ComboBoxEnum`1[[MicroSplatHelper+Biome,MicroSplatHelper]]" pos="0,0"/>
+				<label text="Biome:" width="100" height="30" pos="0,0"/>
+				<combobox name="cbxBiomeIdx" type="ComboBoxList`1[System.Byte]" width="130" height="30" pos="70,0"/>
 			</rect>
 
 			<rect pos="4,300">
@@ -113,9 +194,9 @@
 
 					<combobox name="uiNoiseActive" type="ComboBoxBool" width="200" height="30" pos="80,-60"/>
 					<combobox name="uiNoiseFrequency" type="ComboBoxFloat" width="200" height="30" pos="80,-90" value_increment="0.001" value_min="0" value_max="50" value_wrap="false" format_string="0.000"/>
-					<combobox name="uiNoiseOffset" type="ComboBoxFloat" width="200" height="30" pos="80,-120" value_increment="0.001" value_min="0" value_max="1" value_wrap="false" format_string="0.000"/>
+					<combobox name="uiNoiseOffset" type="ComboBoxFloat" width="200" height="30" pos="80,-120" value_increment="0.001" value_min="0" value_max="3" value_wrap="false" format_string="0.000"/>
 					<combobox name="uiNoiseRangeMin" type="ComboBoxFloat" width="200" height="30" pos="80,-150" value_increment="0.001" value_min="-2" value_max="2" value_wrap="false" format_string="0.000"/>
-					<combobox name="uiNoiseRangeMax" type="ComboBoxFloat" width="200" height="30" pos="80,-180" value_increment="0.001" value_min="-2" value_max="2" value_wrap="false" format_string="0.000"/>
+					<combobox name="uiNoiseRangeMax" type="ComboBoxFloat" width="200" height="30" pos="80,-180" value_increment="0.001" value_min="-2" value_max="8" value_wrap="false" format_string="0.000"/>
 
 					<combobox name="uiSlopeActive" type="ComboBoxEnum`1[[MicroSplatHelper+KeyFrames,MicroSplatHelper]]" width="200" height="30" pos="80,-210"/>
 					<combobox name="uiSlopeFrame1Time" type="ComboBoxFloat" width="130" height="30" pos="20,-240" value_increment="0.001" value_min="0" value_max="1" value_wrap="false" format_string="0.000"/>

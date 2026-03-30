@@ -7,9 +7,9 @@ public class XUiC_MicroSplatLayerCfg : XUiControllerOcb
     // ####################################################################
     // ####################################################################
 
-    private MicroSplatHelper.Biome Biome;
+    private byte BiomeIdx;
 
-    private XUiC_ComboBoxEnum<MicroSplatHelper.Biome> cbxBiome;
+    private XUiC_ComboBoxList<byte> cbxBiomeIdx;
 
     private XUiC_MicroSplatLayer[] Helpers;
 
@@ -20,23 +20,18 @@ public class XUiC_MicroSplatLayerCfg : XUiControllerOcb
     {
         base.Init();
         Helpers = GetChildrenByType<XUiC_MicroSplatLayer>();
-        cbxBiome = (XUiC_ComboBoxEnum<MicroSplatHelper.Biome>)GetChildById("cbxBiome");
-        cbxBiome.OnValueChanged += CbxBiome_OnValueChanged;
+        cbxBiomeIdx = (XUiC_ComboBoxList<byte>)GetChildById("cbxBiomeIdx");
+        cbxBiomeIdx.OnValueChanged += CbxBiomeIdx_OnValueChanged;
     }
 
     // ####################################################################
     // ####################################################################
 
-    static readonly HarmonyFieldProxy<MicroSplatProceduralTextureConfig> VoxelMeshTerrainProcData =
-        new HarmonyFieldProxy<MicroSplatProceduralTextureConfig>(typeof(VoxelMeshTerrain), "msProcData");
-
-    // ####################################################################
-    // ####################################################################
-
-    private void CbxBiome_OnValueChanged(XUiController _sender,
-        MicroSplatHelper.Biome prev, MicroSplatHelper.Biome value)
+    private void CbxBiomeIdx_OnValueChanged(
+        XUiController _sender,
+        byte prev, byte value)
     {
-        Biome = value;
+        BiomeIdx = value;
         UpdateUI();
     }
 
@@ -46,20 +41,14 @@ public class XUiC_MicroSplatLayerCfg : XUiControllerOcb
     private void UpdateUI()
     {
         HashSet<int> Configs = new HashSet<int>();
-        var data = VoxelMeshTerrainProcData.Get(null);
+        var data = VoxelMeshTerrain.msProcData;
         for (int i = 0; i < data.layers.Count; i++)
         {
-            switch (Biome)
-            {
-                case Biome.Biome1: if (data.layers[i].biomeWeights.x > 0) Configs.Add(i); break;
-                case Biome.Biome2: if (data.layers[i].biomeWeights.y > 0) Configs.Add(i); break;
-                case Biome.Biome3: if (data.layers[i].biomeWeights.z > 0) Configs.Add(i); break;
-                case Biome.Biome4: if (data.layers[i].biomeWeights.w > 0) Configs.Add(i); break;
-                case Biome.Biome5: if (data.layers[i].biomeWeights2.x > 0) Configs.Add(i); break;
-                case Biome.Biome6: if (data.layers[i].biomeWeights2.y > 0) Configs.Add(i); break;
-                case Biome.Biome7: if (data.layers[i].biomeWeights2.z > 0) Configs.Add(i); break;
-                case Biome.Biome8: if (data.layers[i].biomeWeights2.w > 0) Configs.Add(i); break;
-            }
+            // Check if weights match exactly expected color
+            if (data.layers[i].biomeWeights != BiomeColMap[BiomeIdx]) continue;
+            // if (data.layers[i].biomeWeights != BiomeColMap[BiomeIdx].Item1) continue;
+            // if (data.layers[i].biomeWeights2 != BiomeColMap[BiomeIdx].Item2) continue;
+            Configs.Add(i);
         }
         for (int i = 0; i < Helpers.Length; i++)
             Helpers[i].ViewComponent.IsVisible = i < Configs.Count;
@@ -73,6 +62,18 @@ public class XUiC_MicroSplatLayerCfg : XUiControllerOcb
     public override void OnOpen()
     {
         base.OnOpen();
+        var data = VoxelMeshTerrain.msProcData;
+        SortedSet<byte> biomes = new SortedSet<byte>();
+        for (int i = 0; i < data.layers.Count; i++)
+        {
+            biomes.Add(BiomeWeightsToIndex(
+                data.layers[i].biomeWeights,
+                data.layers[i].biomeWeights2));
+        }
+        foreach (byte idx in biomes) {
+            cbxBiomeIdx.Elements.Add(idx);
+        }
+        cbxBiomeIdx.SelectedIndex = 0;
         UpdateUI();
     }
 
